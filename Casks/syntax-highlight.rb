@@ -1,6 +1,6 @@
 cask "syntax-highlight" do
-  version "2.1.27"
-  sha256 "c902ef7d1422f43b97ae1352220d7feaafd6aceac29460a51c32bb3d8e15daeb"
+  version "2.1.32"
+  sha256 "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47"
 
   url "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/download/#{version}/Syntax.Highlight.zip"
   name "Syntax Highlight"
