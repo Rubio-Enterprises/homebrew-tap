@@ -62,11 +62,22 @@ check-macos:
     if test -d Formula || test -d Casks; then brew style; fi
     if test -x bin/check-macos.sh; then if test -f bin/macos-env.sh; then . ./bin/macos-env.sh; fi; bin/check-macos.sh; fi
 
-# Audit this tap with native Homebrew on macOS
+# Bind, audit and style-check this tap on macOS, with JUnit results (the Test Gate runs it)
+[macos]
+test *args:
+    bin/test.sh "$@"
+
+# Run the tap's tests, then livecheck and the cask bump dry run, with native Homebrew on macOS
 [group('host')]
 [macos]
 check-tap:
     bin/check-tap.sh
+
+# Run livecheck and the cask bump dry run, which read upstream state, with native Homebrew on macOS
+[group('host')]
+[macos]
+check-tap-live:
+    bin/check-tap-live.sh
 
 # Audit and bump outdated casks with native Homebrew on macOS
 [group('host')]

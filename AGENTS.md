@@ -6,7 +6,7 @@ Run project commands through `just`: image Checks run in the dev image, while Ho
 
 In a fresh checkout: `just build-dev`, then `just setup`. `just --list` shows the recipes.
 
-`just check-tap` binds the tap to this checkout and requires `CI=true` or explicit `HOMEBREW_TAP_BIND=1`. It refuses to replace an existing tap.
+`just test` binds the tap to this checkout, then runs the source-transport check, `brew audit` and `brew style`, with JUnit in `reports/test/`. `just check-tap` adds livecheck and the cask bump dry run (`just check-tap-live`). All three require `CI=true` or explicit `HOMEBREW_TAP_BIND=1`, and refuse to replace an existing tap.
 
 ## Conventions
 
@@ -25,7 +25,8 @@ Personal Homebrew tap (`rubio-enterprises/tap`) distributing:
 
 ## CI/CD
 
-- **`scan.yml`**: Runs on every push to main and all PRs. Audits formulas/casks, checks style, and runs cask livecheck.
+- **Test Gate**: `bin/test.sh` runs on macOS in the required Test Gate: tap binding, the source-transport check, `brew audit` for formulas and casks, and `brew style`.
+- **`scan.yml`**: Runs on every push to main and all PRs. Runs cask livecheck and the bump dry run (`just check-tap-live`); informational, because upstream releases change their result.
 - **`bump-casks.yml`**: Monthly cron (1st of month, 9 AM UTC) + manual dispatch. Detects outdated casks via `brew livecheck --json`, bumps versions, and opens a PR for review.
 
 ## Key Patterns
@@ -56,4 +57,4 @@ Use the source repo's bump path above: `:git` formulas update `tag:`/`revision:`
 
 For a new `:git` formula, merge it into the tap before pushing its first release tag. `bump-brew.yml` fails with `Formula/<name>.rb not found` rather than creating a formula. The initial formula must pin the full commit SHA the planned tag will reference. An empty revision disables Homebrew's tag-integrity check.
 
-After changes, run `just check-tap` on macOS.
+After changes, run `HOMEBREW_TAP_BIND=1 just check-tap` on macOS.

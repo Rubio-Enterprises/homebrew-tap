@@ -18,7 +18,9 @@ jobs:
     with:
       route: macos
 
-  lint:
+  # brew audit and brew style gate through bin/test.sh in the Test Gate. These checks read upstream
+  # state, so a new cask release can fail them without a change here: they stay informational
+  livecheck:
     needs: route
     runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
     timeout-minutes: 15
@@ -28,8 +30,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: Rubio-Enterprises/.github/actions/setup-just@main
-      - name: Validate tap
-        run: just check-tap
+      - name: Check casks against upstream releases
+        run: just check-tap-live
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
           XDG_CONFIG_HOME: ${{ runner.temp }}/tap-config
