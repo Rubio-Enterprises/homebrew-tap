@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/Rubio-Enterprises/homebrew-tap/compare/v2.0.0...v2.0.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** take new standards base and scope check-macos brew style ([#326](https://github.com/Rubio-Enterprises/homebrew-tap/issues/326)) ([e77bbe9](https://github.com/Rubio-Enterprises/homebrew-tap/commit/e77bbe9c35fff53ec26e6b3388bf94ce33d00b67))
+
 ## [2.0.0](https://github.com/Rubio-Enterprises/homebrew-tap/compare/v1.2.3...v2.0.0) (2026-11-24)
 
 
