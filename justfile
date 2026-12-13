@@ -59,7 +59,11 @@ check:
 [macos]
 check-macos:
     if test -f bin/macos-env.sh; then . ./bin/macos-env.sh; fi; if git ls-files '*.swift' | grep -q .; then if test -x bin/check-swift.sh; then bin/check-swift.sh; else swiftlint lint --strict --config .standards/config/swiftlint.yml; fi; fi
-    if test -d Formula || test -d Casks; then brew style; fi
+    if test -d Formula || test -d Casks; then \
+        if test -f bin/macos-env.sh; then . ./bin/macos-env.sh; fi; \
+        git ls-files -z -- Formula/ Casks/ | LEFTHOOK_CONFIG=.standards/lefthook/standards.yml \
+            lefthook run pre-commit --files-from-stdin --tag brew-style --no-auto-install --no-stage-fixed --no-fail-on-changes; \
+    fi
     if test -x bin/check-macos.sh; then if test -f bin/macos-env.sh; then . ./bin/macos-env.sh; fi; bin/check-macos.sh; fi
 
 # Bind, audit and style-check this tap on macOS, with JUnit results (the Test Gate runs it)
