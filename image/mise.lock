@@ -37,14 +37,14 @@ url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/87
 provenance = "github-attestations"
 
 [[tools."aqua:jdx/mise"]]
-version = "2026.12.10"
+version = "2026.12.11"
 backend = "aqua:jdx/mise"
-specifiers = ["2026.12.10"]
+specifiers = ["2026.12.11"]
 
 [tools."aqua:jdx/mise"."platforms.macos-arm64"]
-checksum = "sha256:45d5e43764a2382a7e8eb32341d38b5d1fd7269eb3208ded959fdf02a6c06c50"
-url = "https://github.com/jdx/mise/releases/download/v2026.12.10/mise-v2026.12.10-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/890303921"
+checksum = "sha256:b3fc7c3d638c57dbf6890080f8e1369818eea3487bf82d2df6324cdeadb2d6b2"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.11/mise-v2026.12.11-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/897693201"
 provenance = "minisign"
 
 [[tools."aqua:mikefarah/yq"]]
