@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/Rubio-Enterprises/homebrew-tap/compare/v2.0.1...v2.1.0) (2026-12-26)
+
+
+### Features
+
+* bump mo to v1.8.2-strubio.1 ([74782fd](https://github.com/Rubio-Enterprises/homebrew-tap/commit/74782fd3843978c85b16c0c0ccc11f19490cc3f8))
+
 ## [2.0.1](https://github.com/Rubio-Enterprises/homebrew-tap/compare/v2.0.0...v2.0.1) (2026-12-13)
 
 
