@@ -1,28 +1,28 @@
 class Mo < Formula
   desc "Markdown viewer that opens .md files in a browser"
   homepage "https://github.com/Rubio-Enterprises/mo"
-  version "1.8.2-strubio.1"
+  version "1.8.2-strubio.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.1/mo_v1.8.2-strubio.1_darwin_arm64.zip"
-      sha256 "b8a234370a7f57bf9fa423138afd2795996a13fc01e326cc178b0666794df16e"
+      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.2/mo_v1.8.2-strubio.2_darwin_arm64.zip"
+      sha256 "ae322f7bb455caa6798dfeb954e4c493d309edcf8dc4b24d28581c8575cbce41"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.1/mo_v1.8.2-strubio.1_darwin_amd64.zip"
-      sha256 "e20851543ff75f1926b53bf23ba258d9aeea4e3389a8307ae830593360bd50d7"
+      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.2/mo_v1.8.2-strubio.2_darwin_amd64.zip"
+      sha256 "dea9f96cf2cff9156948a4a29d07c1776a7dcd84f0080ff0d0c77fa831412fd7"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.1/mo_v1.8.2-strubio.1_linux_arm64.tar.gz"
-      sha256 "2a677e337c0ee5ba59a45174c6b2b595e4dd1b516f10c5fe3286dd87ec52e093"
+      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.2/mo_v1.8.2-strubio.2_linux_arm64.tar.gz"
+      sha256 "ee191e54424d403b818214fc84de67742e290d296dc5be2eb5b0b51add4e976b"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.1/mo_v1.8.2-strubio.1_linux_amd64.tar.gz"
-      sha256 "a89e41816fa7093da7a121009e6b6a8e7ac28221131153165a694f91cfd3bcad"
+      url "https://github.com/Rubio-Enterprises/mo/releases/download/v1.8.2-strubio.2/mo_v1.8.2-strubio.2_linux_amd64.tar.gz"
+      sha256 "f20196ae2620ddff7b180c85a3037a86798af275eb1e8beab1020433256cee96"
     end
   end
 
